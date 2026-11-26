@@ -1,0 +1,17 @@
+'use client';
+import {SVGProps, ReactNode} from 'react';
+export const Icon=({children,...p}:SVGProps<SVGSVGElement>&{children:ReactNode})=><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}>{children}</svg>;
+export const Dashboard=()=> <Icon><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></Icon>;
+export const Box=()=> <Icon><path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></Icon>;
+export const ArrowDown=()=> <Icon><path d="M12 3v15M7 13l5 5 5-5"/><path d="M5 21h14"/></Icon>;
+export const ArrowUp=()=> <Icon><path d="M12 21V6M7 11l5-5 5 5"/><path d="M5 3h14"/></Icon>;
+export const Users=()=> <Icon><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></Icon>;
+export const Chart=()=> <Icon><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-6"/></Icon>;
+export const Settings=()=> <Icon><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.8 1.8-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V22h-2.55v-.1a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.8-1.8.06-.06A1.7 1.7 0 0 0 8.1 15a1.7 1.7 0 0 0-1.56-1.03H6V11.4h.54A1.7 1.7 0 0 0 8.1 10.4a1.7 1.7 0 0 0-.34-1.88L7.7 8.46l1.8-1.8.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1.03-1.56V5h2.55v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.8 1.8-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03H22v2.55h-.1A1.7 1.7 0 0 0 19.4 15Z"/></Icon>;
+export const Logout=()=> <Icon><path d="M10 17l5-5-5-5M15 12H3"/><path d="M21 19V5a2 2 0 0 0-2-2h-6"/></Icon>;
+export const Search=()=> <Icon><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></Icon>;
+export const Plus=()=> <Icon><path d="M12 5v14M5 12h14"/></Icon>;
+export const Menu=()=> <Icon><path d="M4 6h16M4 12h16M4 18h16"/></Icon>;
+export const Bell=()=> <Icon><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></Icon>;
+export const File=()=> <Icon><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></Icon>;
+export const Clipboard=()=> <Icon><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 9h6M9 13h6M9 17h4"/></Icon>;

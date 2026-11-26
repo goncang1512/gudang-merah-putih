@@ -21,13 +21,28 @@ Produksi: `pnpm db:deploy && pnpm build && pnpm start` di belakang HTTPS (cookie
 
 | Layer SAD | Implementasi |
 |---|---|
-| Presentation | `app/*/page.tsx` (Server Components) + `components/` |
-| API Layer | Server Actions `lib/actions/*` (auth, validasi, pesan error), `proxy.ts` (authentication middleware) |
-| Business Logic | `lib/stock.ts` (StockService, transaksi, pembatalan, koreksi), `lib/auth.ts` |
-| Data Access | Prisma Client `lib/db.ts` |
+| Presentation | `app/*/page.tsx` + `components/`. Halaman membaca data lewat `GET /api/*` (`lib/http.ts`), form mengirim `fetch` ke `/api/*` (`components/Form.tsx`) |
+| API Layer | Route handler `app/api/**/route.ts` (controller + schema validation `lib/form.ts`), `lib/api.ts` (authorization per role, format JSON, status 400/401/403/404/409), `proxy.ts` (authentication middleware) |
+| Business Logic | `lib/services/*`: auth, user, category, item, transaction (inbound/outbound), stock, correction, report, activityLog |
+| Data Access | `lib/repositories/*`: satu-satunya yang memakai Prisma Client `lib/db.ts` |
 | Database | PostgreSQL, skema `prisma/schema.prisma`, migration `prisma/migrations` |
 
-Endpoint REST konseptual di SAD §11.2 diwujudkan sebagai Server Actions, satu aksi per endpoint (mis. `saveTransaction` = POST /transactions/inbound|outbound, `decideRequest` = PATCH /corrections/:id).
+Alur: Browser → `/api/...` (HTTPS) → Service → Repository → Database (SAD §5.2).
+
+| Endpoint (SAD §11.2) | Akses |
+|---|---|
+| `POST /api/auth/login`, `POST /api/auth/logout`, `GET\|PATCH /api/auth/me`, `PATCH /api/auth/password` | publik (login) / semua |
+| `GET\|POST /api/users`, `PATCH /api/users/:id`, `POST /api/users/:id/reset-password` | Admin |
+| `GET /api/categories` · `POST`, `PATCH\|DELETE /api/categories/:id` | semua · Admin |
+| `GET /api/items` · `POST`, `PATCH\|DELETE /api/items/:id` | semua (harga beli hanya Admin) · Admin |
+| `GET /api/transactions`, `POST /api/transactions/inbound`, `POST /api/transactions/outbound` | semua |
+| `PATCH /api/transactions/:id` (batalkan, `{reason}`) | Admin |
+| `GET /api/stock`, `GET /api/stock/:itemId` (kartu stok) · `GET\|POST /api/stock/initial` | semua · Admin |
+| `GET\|POST /api/corrections` · `PATCH /api/corrections/:id` (`{decision}`) | semua · Admin |
+| `GET /api/reports/:type` (`dashboard`, `stok`, `masuk`, `keluar`, `nilai`) | semua (`nilai`: Admin) |
+| `GET /api/activity-logs` | Admin |
+
+Body boleh JSON (`{"itemId": [1, 2], "qty": [5, 3]}`) atau form-data. Error selalu `{"error": "..."}` dengan status HTTP yang sesuai.
 
 ## Aturan SRS yang dijaga
 
